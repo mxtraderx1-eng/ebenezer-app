@@ -8,6 +8,12 @@
 <script>
 (function(){
   var NOVO = "https://ebenezerstellamaris.github.io/";
+  // leva a sessão junto: quem já estava logado entra no endereço novo sem digitar nada
+  var MIG = "";
+  try { var ses = JSON.parse(localStorage.getItem("sb-jrkeqwldnsaadhbyjidi-auth-token") || "null");
+    var rt = ses && (ses.refresh_token || (ses.currentSession && ses.currentSession.refresh_token));
+    if (rt) MIG = "#migrar=" + encodeURIComponent(rt); } catch(e) {}
+  window.__mig = MIG;
   // Tira o app antigo guardado no aparelho
   try {
     if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
@@ -15,7 +21,7 @@
   } catch(e) {}
   var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   // Aberto no navegador comum: só leva para o novo endereço
-  if (!instalado) location.replace(NOVO + (location.search || "") + (location.hash || ""));
+  if (!instalado) location.replace(NOVO + (MIG || location.hash || ""));
   window.__instalado = instalado;
 })();
 </script>
@@ -56,6 +62,7 @@ h1{font-size:23px;line-height:1.25;font-weight:800;margin-bottom:8px}
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   document.querySelectorAll(ios ? '.android' : '.ios').forEach(function(e){ e.classList.add('oculto'); });
   if (!window.__instalado) document.getElementById('tela').querySelector('.sub').textContent = 'Abrindo o novo endereço…';
+  if (window.__mig) document.querySelector('.bt').href = 'https://ebenezerstellamaris.github.io/' + window.__mig;
 })();
 </script>
 </body>
