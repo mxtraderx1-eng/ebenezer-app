@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ebenézer Stella Maris — novo endereço</title>
+<script>
+(function(){
+  var novo = "https://ebenezerstellamaris.github.io/" + (location.search || "") + (location.hash || "");
+  // Apaga o app antigo guardado no celular, para não abrir mais a versão velha
+  try {
+    if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+    if (window.caches) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+  } catch(e) {}
+  setTimeout(function(){ location.replace(novo); }, 300);
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#0d2b45;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#ffd76a}</style>
+</head>
+<body>
+<div>
+<h2>O app mudou de endereço</h2>
+<p>Abrindo o novo endereço…</p>
+<p><a href="https://ebenezerstellamaris.github.io/">ebenezerstellamaris.github.io</a></p>
+</div>
+</body>
+</html>
